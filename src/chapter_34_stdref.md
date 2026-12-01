@@ -1,6 +1,6 @@
 # STDRef
 
-Currently, the standard library is rather small, with only 13 namespaces.
+Currently, the standard library is rather small, with only 14 namespaces.
 
 1. [CoreConcepts](#CoreConcepts).
    This contains concepts for everything else to use, those being `Eq` (`operator==`), and `Allocated` (`_destroy`).
@@ -28,6 +28,8 @@ Currently, the standard library is rather small, with only 13 namespaces.
     Error values.
 13. [IO](#IO)
     Input and Output functions.
+14. [Filesystem](#Filesystem)
+    Filesystem operations.
 
 # Structure
 
@@ -38,6 +40,7 @@ The standard library is split up into files, with the current structure being li
 - * errors.hqc
 - * io.hqc
 - * string.hqc
+- * filesystem.hqc
 - collections: Collection types. Those are:
 - * vector.hqc
 - * span.hqc
@@ -881,3 +884,555 @@ Returns a heap allocated string that you take ownership of containing up to the 
 ## `char *getLine()`
 
 Returns a heap allocated string that you take ownership of containing up to the next '\n' in input.
+
+# `std/filesystem.hqc`
+
+# Filesystem
+
+Filesystem path, file, directory, and stream functionality.
+
+```qc
+type DateTime = addr_t;
+```
+
+Filesystem timestamp representation.
+
+## `FileType`
+
+```qc
+enum FileType {
+    Unknown = 0;
+    File = 1;
+    Directory = 2;
+    Symlink = 3;
+    Other = 4;
+}
+```
+
+Describes the type of filesystem object represented by a path.
+
+## `FileStatus`
+
+Contains metadata about a filesystem object.
+
+```qc
+FileType filetype;
+addr_t size;
+addr_t created;
+addr_t accessed;
+addr_t modified;
+short int permissions;
+bool exists;
+```
+
+Stores the object's type, size, timestamps, permissions, and existence state.
+
+## `Path`
+
+Represents and manipulates filesystem paths.
+
+```qc
+Path(String::Str path)
+```
+
+Creates a path from a String::Str.
+
+```qc
+Path operator/(String::Str other)
+Path operator/(Path other)
+Path operator/=(String::Str other)
+Path operator/=(Path other)
+Path& operator=(Path other)
+Path& operator=(String::Str other)
+```
+
+Path manipulation and assignment operators.
+
+```qc
+String::Str toString()
+```
+
+Returns the path as a String::Str.
+
+```qc
+char *c_str()
+```
+
+Returns the path as a c string.
+
+```qc
+bool empty()
+```
+
+Returns whether the path contains no characters.
+
+```qc
+bool isAbsolute()
+```
+
+Returns whether the path is absolute.
+
+```qc
+bool isRelative()
+```
+
+Returns whether the path is relative.
+
+```qc
+Path parent()
+```
+
+Returns the parent directory of the path.
+
+```qc
+String::Str filename()
+```
+
+Returns the filename component of the path.
+
+```qc
+String::Str extension()
+```
+
+Returns the file extension of the path.
+
+```qc
+String::Str stem()
+```
+
+Returns the filename without its extension.
+
+```qc
+bool hasFilename()
+```
+
+Returns whether the path contains a filename component.
+
+```qc
+bool hasExtension()
+```
+
+Returns whether the path contains a file extension.
+
+```qc
+bool hasParent()
+```
+
+Returns whether the path has a parent component.
+
+```qc
+Path normalize()
+```
+
+Returns a normalized version of the path with redundant path components resolved.
+
+```qc
+Path absolute()
+```
+
+Returns an absolute version of the path.
+
+```qc
+Path canonical()
+```
+
+Returns the canonical filesystem path with symbolic links and redundant components resolved.
+
+```qc
+bool exists()
+```
+
+Returns whether the path exists.
+
+```qc
+addr_t fileSize()
+```
+
+Returns the size of the file represented by the path.
+
+```qc
+DateTime lastWriteTime()
+```
+
+Returns the last modification time of the filesystem object.
+
+```qc
+DateTime lastAccess_Time()
+```
+
+Returns the last access time of the filesystem object.
+
+```qc
+DateTime creationTime()
+```
+
+Returns the creation time of the filesystem object.
+
+```qc
+FileStatus status()
+```
+
+Returns filesystem metadata for the path.
+
+```qc
+FileStatus linkStatus()
+```
+
+Returns filesystem metadata for the path itself without following a symbolic link.
+
+```qc
+addr_t size()
+```
+
+Returns the size of the filesystem object.
+
+```qc
+bool isHidden()
+```
+
+Returns whether the filesystem object is considered hidden.
+
+```qc
+bool isFile()
+```
+
+Returns whether the path refers to a regular file.
+
+```qc
+bool isDirectory()
+```
+
+Returns whether the path refers to a directory.
+
+```qc
+bool isSymlink()
+```
+
+Returns whether the path refers to a symbolic link.
+
+```qc
+void _destroy()
+```
+
+Cleanup
+
+## `getCwd`
+
+```qc
+Path getCwd()
+```
+
+Returns the process's current working directory.
+
+# InputStream
+
+A stream used for reading data from files or file descriptors.
+
+```qc
+InputStream()
+```
+
+Creates a closed input stream.
+
+```qc
+InputStream(char *cpath)
+```
+
+Creates an input stream and opens the specified path.
+
+```qc
+InputStream(Path path)
+```
+
+Creates an input stream and opens the specified path.
+
+```qc
+bool open(Path path)
+```
+
+Opens the specified path for reading. Returns false if it fails to open.
+
+```qc
+void setFd(int fd)
+```
+
+Sets the file descriptor used by the stream.
+
+```qc
+char get()
+```
+
+Reads and returns the next character from the stream.
+
+```qc
+String::Str getline(char till = '\n')
+```
+
+Reads until the specified delimiter is encountered.
+
+```qc
+void read(String::Str dest, addr_t count)
+```
+
+Reads up to `count` bytes into `dest`.
+
+```qc
+addr_t gcount()
+```
+
+Returns the number of bytes read by the most recent read operation.
+
+```qc
+bool isOpen()
+```
+
+Returns whether the stream currently has an open file descriptor.
+
+```qc
+void close()
+```
+
+Closes the stream's file descriptor.
+
+```qc
+void _destroy()
+```
+
+Destruction operation.
+
+# OutputStream
+
+A stream used for writing data to files or file descriptors.
+
+```qc
+OutputStream()
+```
+
+Creates a closed output stream.
+
+```qc
+OutputStream(char *cpath)
+```
+
+Creates an output stream and opens the specified path.
+
+```qc
+OutputStream(Path path)
+```
+
+Creates an output stream and opens the specified path.
+
+```qc
+bool open(Path path)
+```
+
+Opens the specified path for writing. Returns false if it fails to open.
+
+```qc
+void setFd(int fd)
+```
+
+Sets the file descriptor used by the stream.
+
+```qc
+void put(char c)
+```
+
+Writes a single character to the stream.
+
+```qc
+void write(String::Str data)
+```
+
+Writes the supplied String::Str to the stream.
+
+```qc
+bool isOpen()
+```
+
+Returns whether the stream currently has an open file descriptor.
+
+```qc
+void close()
+```
+
+Closes the stream's file descriptor.
+
+```qc
+void _destroy()
+```
+
+Compiler/internal destruction operation.
+
+# RWStream
+
+A stream that supports both reading and writing.
+
+```qc
+RWStream()
+```
+
+Creates a closed read/write stream.
+
+```qc
+RWStream(Path path)
+```
+
+Creates a read/write stream and opens the specified path.
+
+```qc
+RWStream(char *cpath)
+```
+
+Creates an read/write stream and opens the specified path.
+
+```qc
+bool open(Path path)
+```
+
+Opens the specified path for reading and writing. Returns false if it fails to open.
+
+```qc
+void setFd(int fd)
+```
+
+Sets the file descriptor used by the stream.
+
+```qc
+void put(char c)
+```
+
+Writes a single character to the stream.
+
+```qc
+void write(String::Str data)
+```
+
+Writes the supplied String::Str to the stream.
+
+```qc
+char get()
+```
+
+Reads and returns the next character from the stream.
+
+```qc
+String::Str getline(char till = '\n')
+```
+
+Reads until the specified delimiter is encountered.
+
+```qc
+void read(String::Str dest, addr_t count)
+```
+
+Reads up to `count` bytes into `dest`.
+
+```qc
+addr_t gcount()
+```
+
+Returns the number of bytes read by the most recent read operation.
+
+```qc
+bool isOpen()
+```
+
+Returns whether the stream currently has an open file descriptor.
+
+```qc
+void close()
+```
+
+Closes the stream's file descriptor.
+
+```qc
+void _destroy()
+```
+
+Compiler/internal destruction operation.
+
+# DirectoryIterator
+
+Iterates over the entries within a directory.
+
+```qc
+DirectoryIterator()
+```
+
+Creates a closed directory iterator.
+
+```qc
+DirectoryIterator(Path path)
+```
+
+Creates an iterator for the specified directory.
+
+```qc
+bool hasNext()
+```
+
+Returns whether another directory entry is available.
+
+```qc
+Path next()
+```
+
+Returns the next entry in the directory.
+
+```qc
+void close()
+```
+
+Closes the directory iterator.
+
+```qc
+bool isOpen()
+```
+
+Returns whether the directory iterator is currently open.
+
+```qc
+void _destroy()
+```
+
+Compiler/internal destruction operation.
+
+# Filesystem Operations
+
+```qc
+bool createDirectory(Path path, int mode = 755)
+```
+
+Creates a single directory at the specified path.
+
+```qc
+bool createDirectories(Path path)
+```
+
+Creates the specified directory and any missing parent directories.
+
+```qc
+bool remove(Path path)
+```
+
+Removes the specified filesystem object.
+
+```qc
+bool removeAll(Path path)
+```
+
+Recursively removes the specified filesystem object and its contents.
+
+```qc
+bool rename(Path from, Path to)
+```
+
+Renames or moves a filesystem object.
+
+```qc
+bool copy(Path source, Path destination)
+```
+
+Copies a filesystem object from `source` to `destination`.
+
