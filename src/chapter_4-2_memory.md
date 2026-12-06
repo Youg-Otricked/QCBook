@@ -506,6 +506,8 @@ Ownership and references are therefore separate concepts:
 
 In english: a program can have many pointers and references to an object, but there should be a singular clear owner, and we shouldn't need to deal with "You are NOT the allocater"
 
+Also, if your returning a pointer, it's probably a heap pointer for others to use and free. It's not a excuse to use Rust.
+
 ## Bitwise Operations
 
 Finally, there are bitwise operations. These operate directly on the bits of a number, but first we must understand how binary works.

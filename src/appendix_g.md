@@ -58,6 +58,8 @@ Ownership and references are therefore separate concepts:
 - A reference determines how an object is accessed.
 - Ownership determines who is responsible for the object's lifetime.
 
+If your returning a pointer, it probably should be heap allocated and people should have the responsibility to free it anyways.
+
 ---
 
 If you want inval to not need users to read a comment, use [Owned::Owned](./chapter_34_stdref.md#owned)

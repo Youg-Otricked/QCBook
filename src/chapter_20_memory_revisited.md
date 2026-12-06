@@ -99,7 +99,7 @@ could become
 ```
 
 Load takes the type being loaded and the pointer (noticing why I need to track pointers element types?)
-## Ownershio
+## Ownership
 
 You may have noticed that I am fully manual but have some non-enforced rules. Why not make these forced? Why allow people to use dangerous things?
 
