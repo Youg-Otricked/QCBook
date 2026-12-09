@@ -1,1 +1,2 @@
+Patterns (If I don't teach them yet), errdefer, GlobalStringNonsense
 Wavedroms. PlantUMLs. Mermaid. Everywhere, finish final project. More examples. More Quizes. More bad examples.

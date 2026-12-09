@@ -65,3 +65,7 @@ type MyError = ...
 ```
 
 Catch can either end with a expression stmt or terminate the function. If you end with a expression stmt, the catch produces that value on a error. The capturing of the error (the error name in parenthesis) is optional.
+
+# ErrDefer
+
+ErrDefer is like defer, but it only runs on error returns. So it will cleanup on propegation via try or on your error returns. It's just like defer except you use `errdefer` instead of `defer`

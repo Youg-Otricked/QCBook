@@ -45,3 +45,7 @@ try.ok:
 Mainly because of `defer`. Exceptions need stack unwinding, which has a heavy runtime cost, so I didn't want `defer` to depend on it. 
 Keeping exceptions without unwinding would mean deferred code gets skipped when an error passes through, which makes `defer` useless for its sole purpose, cleanup.
 With errors as values, an error is an ordinary return, so every `defer` runs like normal exit path.
+
+## ErrDefer
+
+The same behavior as defer, just the compiler changes when it emits it.
