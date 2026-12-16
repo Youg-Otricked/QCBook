@@ -34,6 +34,10 @@ class Accumulator {
 }
 ```
 
+### Overloading
+
+Unlike functions, methods have _overloading_. This means that you can declare multiple methods with the exact same name, the only difference being the param count & param types. This allows you to have, for example, multiple constructors for different arguments.
+
 ### Constructors
 
 You may be thinking
@@ -52,9 +56,18 @@ class MyThing {
 MyThing thing = MyThing(312);
 ```
 
-### Overloading
-
-Unlike functions, methods have _overloading_. This means that you can declare multiple methods with the exact same name, the only difference being the param count & param types. This allows you to have, for example, multiple constructors for different arguments.
+The no-parameter overload for constructors is special: It is your "default" constructor, and is implicitly called if no constructor is called. If you don't want your constructor to be called implicitly, simply mark it "explicit" by putting "explicit" before the opening brace/the semicolon.
+```qc
+class MyThing {
+    MyThing() explicit;
+}
+// or
+class C {
+    MyThing() explicit {
+        ...
+    }
+}
+```
 
 ## Access Control
 
@@ -170,6 +183,10 @@ It's as you would expect for all the other binops, then unary operator overloads
 5. `_destroy` 
     `_destroy` is not automatically called, and is instead a convention to create as a method to clean up the classes heap allocations, then you can defer it at creation.
     This is something to `defer`
+
+## Default Values
+
+Default Values also exist on classes, with the same syntax as structs. They also have the same rules: They only run on struct literal initialization (yes, you can use struct literals on classes). Constructors and no-init don't get the initialization.
 
 ## Abstract Classes
 

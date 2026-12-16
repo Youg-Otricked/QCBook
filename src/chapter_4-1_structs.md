@@ -81,4 +81,15 @@ With structs, all of that related information can be represented by one value:
 myFunction(player);
 ```
 
+We can also use default fields so that if your initializer doesn't include the default fields, they get set to those values. Defaults only run on struct initializer initialization.
+```qc
+struct Position {
+    float x = -1.0f;
+    float y = -1.0f;
+}
+
+Position p; // neither default runs
+Position p1 = Position{}; // both defaults run
+Position p2 = Position{y: 1.0f}; // x's default runs
+```
 Much better.
