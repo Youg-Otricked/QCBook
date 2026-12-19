@@ -53,43 +53,5 @@ There are a lot of intrinsics in the language. This is a quick reference of all 
 | `` `atomic_cmpxchg ``  | Atomically compares an atomic variable with an expected value and, if equal, replaces it with a desired value.                                 |
 | `` `atomic_fence ``    | Emits a sequentially consistent atomic memory fence.                                                                                           |
 | `` `lseek ``           | Changes the current position of an open file's file pointer.                                                                                   |
-| `` `opendir ``         | Opens a directory for reading.                                                                                                                 |
-| `` `readdir ``         | Reads the next entry from an open directory.                                                                                                   |
-| `` `closedir ``        | Closes an open directory.                                                                                                                      |
 
-## Notes
-
-The following intrinsics are implemented directly by the compiler rather than being simple runtime function calls:
-
-- `` `typeof ``
-- `` `mapped_ptr ``
-- `` `ternary ``
-- `` `to_address ``
-- `` `inline ``
-- `` `next ``
-- `` `is_empty ``
-- `` `extract ``
-- `` `cast ``
-- `` `float_bits ``
-- `` `double_bits ``
-- `` `compile_error ``
-- `` `compile_warn ``
-- `` `compile_note ``
-- `` `atomic_load ``
-- `` `atomic_store ``
-- `` `atomic_exchange ``
-- `` `atomic_add ``
-- `` `atomic_sub ``
-- `` `atomic_and ``
-- `` `atomic_or ``
-- `` `atomic_xor ``
-- `` `atomic_nand ``
-- `` `atomic_min ``
-- `` `atomic_max ``
-- `` `atomic_umin ``
-- `` `atomic_umax ``
-- `` `atomic_cmpxchg ``
-- `` `atomic_fence ``
-
-The remaining intrinsics are backed by runtime functions. For example, `` `time `` maps to `qc_time`, `` `malloc `` maps to `qc_malloc`, and the directory operations map to `qc_opendir`, `qc_readdir`, and `qc_closedir`.
-Atomic operations use sequentially consistent ordering.
+Along with the above, there are around 20-30 math functions, such as `` `abs ``, which perform mathmatical operations.

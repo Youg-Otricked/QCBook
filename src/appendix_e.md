@@ -14,10 +14,12 @@ Table T1:
 | `byte`       | `u8`¹                                     | Singular unsigned bytes of data                                 |
 | `addr_t`     | `u<size>`¹                                | (Unsigned) Addresses, loop incrementor                          |
 | `ai64u_t`    | `u64`                                     | Neccesary-to-be u64 types (stands for always-i64-unsigned-type) |
+| `ai128u_t`   | `u128`                                    | (Soon to be added) bitsets                                      |
+| `ai128_t`    | `i128`                                    | (Soon to be added) bitsets                                      |
 | `i16u_t`     | `u16`                                     | U16                                                             |
 | `i32u_t`     | `u32`                                     | U32                                                             |
 | `char`       | `i8`                                      | ASCII characters                                                |
-| `char*`     | `ptr`                                     | String of text                                                  |
+| `char*`      | `ptr`                                     | String of text                                                  |
 | All pointers | `ptr`                                     | Pointers                                                        |
 | `bool`       | `u1`¹                                     | Conditions                                                      |
 | `qbool`      | `u2`¹                                     | 4 state logic/Error codes                                       |

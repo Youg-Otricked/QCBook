@@ -18,6 +18,8 @@ These are the currently in-use keywords:
 - `ai64u_t`: u64
 - `i32u_t`: u32
 - `i16u_t`: i16
+- `ai128_t`: i128 
+- `ai128u_t`: u128
 
 ## Literals
 
