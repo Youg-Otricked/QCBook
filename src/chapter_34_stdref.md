@@ -10,25 +10,23 @@ Currently, the standard library is rather small, with only 14 namespaces.
    A dynamic array.
 4. [List](#List).
    A linked list.
-5. [Math](#Math).
-   Math intrinsics.
-6. [Pair](#Pair).
+5. [Pair](#Pair).
    Pair of 2 items.
-7. [Optional](#Optional).
+6. [Optional](#Optional).
    Optional value.
-8. [Span](#Span).
+7. [Span](#Span).
     Like an array, but does not own the memory.
-9. [Unordered](#Unordered).
+8. [Unordered](#Unordered).
     Hash-based Map and Set.
-10. [String](#String)
+9. [String](#String)
     String.
-11. [Owned](#Owned)
+10. [Owned](#Owned)
     A owned value marker
-12. [Errors](#Errors)
+11. [Errors](#Errors)
     Error values.
-13. [IO](#IO)
+12. [IO](#IO)
     Input and Output functions.
-14. [Filesystem](#Filesystem)
+13. [Filesystem](#Filesystem)
     Filesystem operations.
 
 # Structure
@@ -49,8 +47,6 @@ The standard library is split up into files, with the current structure being li
 - * array.hqc
 - memory: Memory types. Those are:
 - * owned.hqc
-- math: Math funcitons. Those are:
-- * core.hqc
 - types: Algebraic datatypes. Those are:
 - * optional.hqc
 
@@ -289,102 +285,6 @@ T& operator[](int index)
 void operator[]=(T* data, int length)
 List<T>& operator=(List<T> other)
 ```
-
-# std/math/core.hqc
-
-# Math
-
-Mathematical constants and functions.
-
-```qc
-double e()
-```
-
-Returns Euler's number, approximately `2.71828`.
-
-```qc
-double pi()
-```
-
-Returns π, approximately `3.14159`.
-
-```qc
-type Number = ...;
-```
-
-Number types.
-
-```qc
-Number max(Number a, Number b)
-```
-
-Returns the larger of two numbers.
-
-```qc
-Number min(Number a, Number b)
-```
-
-Returns the smaller of two numbers.
-
-```qc
-Number sqrt(Number val)
-```
-
-Returns the square root of a number.
-
-```qc
-Number root(Number val, Number power)
-```
-
-Returns the specified root of a number.
-
-```qc
-type Floating = float | double;
-```
-
-Decimal numbers.
-
-```qc
-int ceil(Floating a)
-```
-
-Rounds a floating-point value upward to the nearest integer.
-
-```qc
-int floor(Floating a)
-```
-
-Rounds a floating-point value downward to the nearest integer.
-
-```qc
-Number abs(Number a)
-```
-
-Returns the absolute value of a number.
-
-```qc
-double sin(double x)
-```
-
-Returns the sine of `x`.
-
-```qc
-double cos(double x)
-```
-
-Returns the cosine of `x`.
-
-```qc
-double tan(double x)
-```
-
-Returns the tangent of `x`.
-
-```qc
-Errors::Error<double> log(double x)
-```
-
-Returns the logarithm of `x`, or Errors::Codes.InvalidArgument if x is < 0.
 
 # std/collections/unordered.hqc
 
