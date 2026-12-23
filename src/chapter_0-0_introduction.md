@@ -2,7 +2,7 @@
 
 It's a book.
 
-## Who's C^4 for?
+## Who's C^4 for?r
 
 People who want speed, control, power, and a language that doesn't have 5 new arguments every hour and a new failed successor every 15 minutes.
 C^4 strives for clean code, as few bad practices as possible, readable syntax, and not saying "Uhhhh its not a zero-cost so... you must hate me and my entire bloodline".
@@ -39,4 +39,4 @@ Any large code block will probably be heavily commented, and should be read (esp
 
 ---
 
-By the end of this book, you will have learned how to use C^4, how it works, how it compiles to LLVM, and how to make libraries for it. You'll build 3 big projects along the way, and, eventually, learn how the computer putes.
+By the end of this book, you will have learned how to use C^4, how it works, how it compiles to LLVM, and how to make libraries for it. You'll build a big project along the way, and, eventually, learn how the computer putes.

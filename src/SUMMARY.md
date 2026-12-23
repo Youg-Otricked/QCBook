@@ -73,9 +73,6 @@
     - [Version 5](./chapter_35-7_version_5.md)
     - [Version 6](./chapter_35-8_version_6.md)
     - [Version 7](./chapter_35-9_version_7.md)
-36. [Final Project 2](./chapter_36_final_project_2.md)
-37. [Final Project 3](./chapter_37_final_project_3.md)
-
 - [Appendix](./appendix.md)
   - [Appendix A: Keyword List](./appendix_a.md)
   - [Appendix B: Comptime](./appendix_b.md)
