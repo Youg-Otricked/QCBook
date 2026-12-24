@@ -82,15 +82,6 @@ void greet() {
 }
 ```
 
-You can also use multiple returns.
-
-```qc
-int, int addmul(int a, int b) {
-    return a + b, a * b;
-}
-int x, int y = addmul(123, 321);
-```
-
 ## Input
 
 To read from the user, use the `IO::getWord` function, the inverse of `` IO::qout `` from Chapter 1. It reads a single word from standard input.
@@ -303,7 +294,7 @@ Nice to meet you, Me!
 - `qcm init` makes a new project with a manifest and a `main.qc` entry point.
 - Variables need an explicit type unless you use `auto`.
 - `const` makes a variable's value constant after initialization.
-- Functions declare a return type, a name, and typed parameters. `void` means "returns nothing." Functions can return multiple values at once.
+- Functions declare a return type, a name, and typed parameters. `void` means "returns nothing."
 - `IO::getLine()` reads a line of input.
 - `IO::getWord()` reads a word of input.
 - Formatted printing uses `%`-placeholders (`%s`, `%i`, `%f`, etc.).
